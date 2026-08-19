@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senha</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+            height: 100vh;
+        }
+
+        .container {
+            border-radius: 8px;
+            background-color: #db3131;
+            padding: 30px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: white;
+        }
+
+        .opcoes {
+            background-color: white;
+            text-align: left;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* Melhora o alinhamento do checkbox */
+            margin-bottom: 5px;
+            cursor: pointer;
+            padding: 7px;
+        }
+
+        .item:last-child {
+            margin-bottom: 0; 
+        }
+
+        .item:hover {
+            background-color: rgb(215, 215, 255); /* Suavizado o hover para contrastar com o texto escuro */
+            border-radius: 10px;
+        }
+
+        .item label {
+            cursor: pointer;
+            flex-grow: 1;
+        }
+
+        .item input {
+            cursor: pointer;
+        }
+
+        .senha {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            margin-top: 8px;
+            font-family: monospace;
+            font-size: 18px;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: break-all; /* Evita que senhas grandes quebrem o layout */
+        }
+
+        .botao button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 17px;
+            cursor: pointer;
+            width: 100%; /* Botão ocupa toda a largura disponível */
+            transition: background 0.3s ease; /* Reduzido o tempo para uma resposta mais ágil */
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Gerador de Senha</h1>
+    <p>Selecione as opções desejadas:</p>
+    
+    <div class="opcoes">
+        <div class="senha" id="senhaexibida">
+            <em>Sua senha aparecerá aqui</em>
+        </div>
+
+        <div class="item">
+            <label for="Maiusculas">Letras maiúsculas</label>
+            <input type="checkbox" id="Maiusculas">
+        </div>
+
+        <div class="item">
+            <label for="Minusculas">Letras minúsculas</label>
+            <input type="checkbox" id="Minusculas">
+        </div>
+
+        <div class="item">
+            <label for="Numeros">Números</label>
+            <input type="checkbox" id="Numeros">
+        </div>
+
+        <div class="item">
+            <label for="Especiais">Caracteres Especiais (@!#$%&*?)</label>
+            <input type="checkbox" id="Especiais">
+        </div>
+    </div>
+
+    <div class="botao">
+        <button id="botaogerar">Gerar Senha</button>
+    </div>
+</div>
+
+<script>
+    const botaoGerar = document.getElementById('botaogerar');
+    const campoSenha = document.getElementById('senhaexibida');
+
+    // Capturando os inputs diretamente pelos IDs corretos
+    const chkmaiusculas = document.getElementById('Maiusculas');
+    const chkminusculas = document.getElementById('Minusculas');
+    const chknumeros = document.getElementById('Numeros');
+    const chkespeciais = document.getElementById('Especiais');
+
+    const maiusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const minusculas = "abcdefghijklmnopqrstuvwxyz";
+    const numeros = "0123456789";
+    const simbolos = "@!#$%&*?";
+
+    function gerarSenha() {
+        let caracterespermitidos = "";
+        let senhaGerada = "";
+        let lengthmaximo = 12; // Define o tamanho da senha
+
+        // Verifica quais checkboxes estão marcados e alimenta os caracteres permitidos
+        if (chkmaiusculas.checked) caracterespermitidos += maiusculas;
+        if (chkminusculas.checked) caracterespermitidos += minusculas;
+        if (chknumeros.checked) caracterespermitidos += numeros;
+        if (chkespeciais.checked) caracterespermitidos += simbolos;
+
+        // Se nenhum estiver marcado, avisa o usuário e interrompe a função
+        if (caracterespermitidos === "") {
+            campoSenha.innerHTML = "<span style='color: red;'>Selecione uma opção!</span>";
+            return;
+        }
+
+        // Loop único para gerar a senha baseada no tamanho escolhido
+        for (let i = 0; i < lengthmaximo; i++) {
+            let indiceAleatorio = Math.floor(Math.random() * caracterespermitidos.length);
+            senhaGerada += caracterespermitidos.charAt(indiceAleatorio);
+        }
+
+        // Exibe a senha final na tela
+        campoSenha.textContent = senhaGerada;
+    }
+
+    // Escuta o clique no botão para rodar a função
+    botaoGerar.addEventListener('click', gerarSenha);
+</script>
+
+</body>
+</html>
